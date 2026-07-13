@@ -189,13 +189,54 @@ p { margin-top: 0; }
   background: var(--teal);
   z-index: -1;
 }
-.portrait-frame img {
+.default-avatar {
+  position: relative;
   width: 100%;
   aspect-ratio: 0.78;
-  object-fit: cover;
-  object-position: center 18%;
-  background: var(--paper-deep);
-  filter: saturate(0.82) contrast(1.03);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, transparent 0 31%, rgba(255,255,255,0.08) 31.3% 31.8%, transparent 32.1%),
+    linear-gradient(145deg, var(--teal-dark), var(--ink));
+  color: var(--white);
+  border: 1px solid rgba(20, 33, 31, 0.28);
+}
+.default-avatar::before,
+.default-avatar::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 50%;
+}
+.default-avatar::before {
+  width: 78%;
+  aspect-ratio: 1;
+  left: -34%;
+  top: -13%;
+}
+.default-avatar::after {
+  width: 56%;
+  aspect-ratio: 1;
+  right: -25%;
+  bottom: -8%;
+}
+.avatar-initials {
+  position: relative;
+  z-index: 1;
+  font: 400 clamp(76px, 9vw, 118px)/1 var(--serif);
+  letter-spacing: -0.09em;
+}
+.avatar-label {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
+  color: #a9cbc5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 .portrait-frame figcaption {
   position: absolute;
